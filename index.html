@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <title>HAPPY BIRTHDAYY!!</title>
+</head>
+<body>
+  <img src="pic.png">
+  
+<details id="smooth">
+  <summary>Click!!</summary>
+  <hr>
+  <div class="content">
+    <p>
+      Hiyyaaa Kiwi! I was actually supposed to write this message and give it to you, but I ran out of time and classes got suspended because of the earthquake. Plus, law-ay akon handwriting, and I’m not exactly great at designing stuff either. I also don’t have the materials to make it look nice, so I decided to turn it into this instead. I just wanted to make sure I could still give you something that came from me. Hope you like it, and <span>HAPPY BIRTHDAY</span> again!
+    </p>
+    <a href="message.html">Proceed>>></a>
+  </div>
+  <hr>
+</details>
+
+
+  <button onclick="confetti()" class="button">
+    Confetti 🎉
+  </button>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+confetti() 
+  
+const details = document.querySelector("#smooth");
+const content = details.querySelector(".content");
+
+details.addEventListener("click", (e) => {
+
+  if (e.target.tagName.toLowerCase() === "summary") {
+    e.preventDefault(); 
+  } else {
+    return;
+  }
+
+  if (!details.open) {
+    details.open = true;
+    const sectionHeight = content.scrollHeight;
+    content.style.maxHeight = sectionHeight + "px";
+  } else {
+    const sectionHeight = content.scrollHeight;
+    content.style.maxHeight = sectionHeight + "px";
+    requestAnimationFrame(() => {
+      content.style.maxHeight = "0";
+    });
+    content.addEventListener("transitionend", () => {
+      details.open = false;
+    }, { once: true });
+  }
+});
+</script>
+</body>
+</html>
